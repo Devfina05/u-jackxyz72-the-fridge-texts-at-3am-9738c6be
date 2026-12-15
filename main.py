@@ -9,11 +9,19 @@ MESSAGE = (
 )
 
 
+def _validate(message: str) -> str:
+    """Return the message unchanged, guarding against empty or padded text."""
+    if not message or message != message.strip():
+        raise ValueError("message must be non-empty without surrounding whitespace")
+    return message
+
+
 def render() -> str:
-    return MESSAGE
+    return _validate(MESSAGE)
 
 
 def main() -> None:
+    """Print the fridge's message exactly once, with a trailing newline."""
     print(render())
 
 
